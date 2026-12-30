@@ -1,13 +1,13 @@
 > Sanitized mirror of Forgejo `serhii/vr-workspace`. Source code is not published here.
 >
 > Commit texts: `commits/`. Need the code? Email: sergeyalpatov1@gmail.com
-> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-30T23:40:09Z
+> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-30T23:59:57Z
 
 ---
 
 # VR Workspace
 
-VR Workspace extends a Hyprland Linux desktop to a Meta Quest 3 over Wi-Fi or a USB network link.
+VR Workspace extends a Hyprland Linux desktop to a Meta Quest 3 through Wi-Fi or a USB network link.
 
 Each monitor is a separate 3D panel in passthrough. The layout follows Hyprland. The native OpenXR client renders the panels, decodes PyroWave video, and controls placement with Touch controllers.
 
@@ -15,6 +15,7 @@ Each monitor is a separate 3D panel in passthrough. The layout follows Hyprland.
 
 - `server/core` — .NET 10 server. It handles TCP JSON control, UDP discovery, layout profiles, QR pairing, virtual outputs, cursor sampling, and helper processes.
 - `server/helper` — Rust helper. It captures a Wayland output with `wlr-screencopy`, encodes with PyroWave (Vulkan) or FFmpeg VAAPI HEVC/H.264, and sends UDP fragments.
+- `server/desktop` — Rust desktop controller. It gives the server a system tray icon (`ksni`) and a Ratatui TUI for all server settings.
 - `client/native-openxr` — native C++ OpenXR client for Quest 3. It uses passthrough, MediaCodec for HEVC/H.264, Vulkan fragment-path decode for PyroWave, and GLES rendering.
 - `docs` — architecture, decisions, protocol, and glossary.
 - `protocol` — JSON schemas and header definitions.
@@ -23,7 +24,7 @@ Each monitor is a separate 3D panel in passthrough. The layout follows Hyprland.
 
 ## Features
 
-- One 3D panel for each physical and virtual monitor; up to 8 active streams.
+- One 3D panel for each physical and virtual monitor. Up to 8 active streams.
 - PyroWave 4:4:4 for full frames, lossless 64x64 tiles for small changes, HEVC/H.264 fallback.
 - NACK retransmission, keyframe requests, sequence gap recovery, and ACK-based flow control.
 - Idle capture mode: helper slows to 15 fps after 800 ms without changes.
@@ -46,14 +47,55 @@ Each monitor is a separate 3D panel in passthrough. The layout follows Hyprland.
 - Vulkan runtime on the PC and Quest 3
 - PyroWave shared libraries are included in the repository for Linux and Android
 
-## Build
+## Install
+
+```bash
+make install
+```
+
+`make install` builds the Rust helper, the .NET server, the Rust desktop controller, and the Quest APK. It then:
+
+- Installs `vr-server`, `vr-helper`, `libvrpw_bridge.so`, `libpyrowave-shared.so`, and `vr-workspace` in `~/.local`.
+- Installs and starts the systemd user units `vr-workspace.service` (server) and `vr-workspace-tray.service` (tray icon).
+- Installs the desktop entry and icon.
+- Installs `vrspatial.apk` on a connected Quest 3 over ADB if an authorized device exists.
+
+Default prefix is `~/.local`. Change it with `PREFIX=/path make install`.
+
+If the headset is not connected, `make install` prints a warning. Connect the Quest 3 with USB debugging enabled and run:
+
+```bash
+make install-headset
+```
+
+## Desktop TUI and tray
+
+Run the TUI:
+
+```bash
+vr-workspace tui
+```
+
+The tray icon opens a menu with server start/stop/restart, streaming presets, idle capture settings, layout actions, server ports, pairing QR actions, and the TUI launcher.
+
+The TUI has five sections:
+
+1. `Status` — service state, ports, preset, token, paths, and recent journal log.
+2. `Streaming` — preset, idle capture FPS, and idle timeout.
+3. `Layout` — fixed layout toggle, virtual monitors, and virtual monitor fields (name, size, refresh, position, scale, physical size).
+4. `Pairing` — QR image, token rotation, and token display.
+5. `Server` — control port, discovery port, and helper path override.
+
+The TUI and tray edit `~/.config/vr-workspace/settings.json` and `~/.config/vr-workspace/profile.json`. Press `S` in the TUI to restart the server and apply changes.
+
+## Build without install
 
 ```bash
 ./scripts/build.sh
 ./scripts/build_openxr_client.sh
 ```
 
-`build.sh` builds `server/helper` and `server/core`. `build_openxr_client.sh` builds `client/native-openxr/build/vrspatial.apk`.
+`build.sh` builds `server/helper`, `server/core`, and `server/desktop`. `build_openxr_client.sh` builds `client/native-openxr/build/vrspatial.apk`.
 
 Optional: rebuild the bundled PyroWave libraries from source. The script clones the pinned PyroWave commit and Granite dependency into `third_party/pyrowave` (ignored by git):
 
@@ -77,6 +119,16 @@ dotnet run -c Release -- pair --show
 dotnet run -c Release -- serve
 ```
 
+With the systemd unit installed:
+
+```bash
+systemctl --user status vr-workspace.service
+systemctl --user restart vr-workspace.service
+vr-workspace status
+```
+
+The server reads ports and idle settings from `~/.config/vr-workspace/settings.json`. Command-line options override these values.
+
 Client over Wi-Fi:
 
 ```bash
@@ -88,7 +140,7 @@ Client over USB network:
 
 ```bash
 adb shell cmd usb set-functions ncm
-# Quest usb0: 10.86.13.37/29; assign 10.86.13.33/29 to the PC cdc_ncm interface
+# Quest usb0: 10.86.13.37/29. Assign 10.86.13.33/29 to the PC cdc_ncm interface.
 adb shell am start -n com.vrworkspace.spatial/com.vrworkspace.spatial.MainActivity \
   --es host 10.86.13.33 --ei port 47801 --es token "<token>"
 ```
@@ -120,5 +172,7 @@ protocol/               Protocol schemas
 scripts/                Build and test scripts
 server/core/            Linux server (.NET 10)
 server/helper/          Capture and encode helper (Rust, PyroWave bridge)
+server/desktop/         Rust TUI and tray controller (Ratatui, ksni)
+packaging/              systemd user units and desktop entry templates
 tools/                  Python test utilities
 ```
