@@ -1,0 +1,14 @@
+repository: serhii/vr-workspace
+commit: 8feaf1476670b8116aac8911e21e6c369067858c
+date: 2026-12-31T23:24:26+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: main
+
+message:
+ticket 05: add persistent OpenXR spatial anchor for panel layout with fallback
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
