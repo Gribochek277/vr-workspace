@@ -1,7 +1,7 @@
 > Sanitized mirror of Forgejo `serhii/vr-workspace`. Source code is not published here.
 >
 > Commit texts: `commits/`. Need the code? Email: sergeyalpatov1@gmail.com
-> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-31T00:10:43Z
+> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-31T00:20:52Z
 
 ---
 
@@ -27,6 +27,7 @@ Each monitor is a separate 3D panel in passthrough. The layout follows Hyprland.
 - One 3D panel for each physical and virtual monitor. Up to 8 active streams.
 - PyroWave 4:4:4 for full frames, lossless 64x64 tiles for small changes, HEVC/H.264 fallback.
 - NACK retransmission, keyframe requests, sequence gap recovery, and ACK-based flow control.
+- Client UDP discovery and automatic reconnect retries when the server restarts or the network changes.
 - Idle capture mode: helper slows to 15 fps after 800 ms without changes.
 - Virtual monitors follow the client connection: server restores them on connect, moves workspaces to the physical display, and removes them on disconnect.
 - Layout keeper restores virtual output geometry after Hyprland config reloads.
@@ -59,6 +60,7 @@ make install
 - Installs and starts the systemd user units `vr-workspace.service` (server) and `vr-workspace-tray.service` (tray icon).
 - Installs the desktop entry and icon.
 - Installs `vrspatial.apk` on a connected Quest 3 over ADB if an authorized device exists.
+- Starts the headset client and injects the current pairing token. The client finds the server automatically with UDP discovery.
 
 Default prefix is `~/.local`. Change it with `PREFIX=/path make install`.
 
@@ -67,6 +69,14 @@ If the headset is not connected, `make install` prints a warning. Connect the Qu
 ```bash
 make install-headset
 ```
+
+After a token rotation or a client reinstall, send the current token to the headset and restart the client:
+
+```bash
+make provision-headset
+```
+
+The client retries the connection automatically. It tries the saved address first and uses UDP discovery on port 47800 when the saved address does not answer.
 
 ## Desktop TUI and tray
 
