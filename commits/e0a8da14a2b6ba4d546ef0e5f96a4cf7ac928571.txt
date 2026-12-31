@@ -1,0 +1,14 @@
+repository: serhii/vr-workspace
+commit: e0a8da14a2b6ba4d546ef0e5f96a4cf7ac928571
+date: 2026-12-31T22:32:09+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: main
+
+message:
+ticket 04: add keyboard PnP anchor tracking, calibration UI and level action
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com

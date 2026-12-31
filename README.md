@@ -1,7 +1,7 @@
 > Sanitized mirror of Forgejo `serhii/vr-workspace`. Source code is not published here.
 >
 > Commit texts: `commits/`. Need the code? Email: sergeyalpatov1@gmail.com
-> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-31T19:37:27Z
+> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-31T21:02:41Z
 
 ---
 
@@ -30,6 +30,7 @@ Each monitor is a separate 3D panel in passthrough. The layout follows Hyprland.
 - Client UDP discovery and automatic reconnect retries when the server restarts or the network changes.
 - Camera QR pairing: when the client has no token or the token is rejected, it opens the Quest passthrough camera, scans the server pairing QR with quirc, and saves host, port, and token automatically. Manual ADB provisioning remains available.
 - AprilTag tracking: after the control connection starts, the client camera detects tag36h11 markers, estimates pose and scale in meters, filters unstable detections across frames, and logs tag id, distance, pose, confidence, and lost state. The screen tag uses a 32 mm physical size; other printed markers use 50 mm. The latest scale is exposed to keyboard and layout tracking.
+- Keyboard PnP anchor: the client detects keycaps in camera frames, matches the ThinkPad T14s Gen 4 template using the AprilTag desk orientation and metric scale, refines the pose with nonlinear PnP, and saves the calibration in `config.json`. After calibration the keyboard anchor tracks the laptop, applies only stable filtered movements when the head is still, and falls back to the last known pose with `KB LOST - LAST POSE` in the toolbar and status line. Start calibration with `Menu` → `SCREENS` → `CALIB`; the AprilTag is required during calibration and can be hidden afterward. `LEVEL` in the `SCREENS` tab removes pitch and roll from every panel to restore the horizon.
 - Keyboard tracking template: the client loads the ThinkPad T14s Gen 4 key grid and TrackPoint template from APK assets and logs a clear diagnostic when the template is missing or invalid. See `docs/keyboard-calibration.md` for the photo calibration procedure and tolerances.
 - Screen tag overlay: a layer-shell overlay draws an AprilTag 36h11 marker and dark area cover in the top-right corner of eDP-1. The helper blanks that cover rectangle before frame classification, so neither PyroWave frames nor lossless tile updates ever contain the tag. The overlay is off by default; enable it from the TUI Server page or the tray Server menu only when screen-tag calibration is needed.
 - Idle capture mode: helper slows to 15 fps after 800 ms without changes.
