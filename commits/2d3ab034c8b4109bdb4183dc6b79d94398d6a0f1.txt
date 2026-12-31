@@ -1,0 +1,14 @@
+repository: serhii/vr-workspace
+commit: 2d3ab034c8b4109bdb4183dc6b79d94398d6a0f1
+date: 2026-12-31T03:18:27+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: main
+
+message:
+Add AR/VR mode toggle with persistence (issue #9)
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
