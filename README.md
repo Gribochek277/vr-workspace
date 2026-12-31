@@ -1,7 +1,7 @@
 > Sanitized mirror of Forgejo `serhii/vr-workspace`. Source code is not published here.
 >
 > Commit texts: `commits/`. Need the code? Email: sergeyalpatov1@gmail.com
-> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-31T00:43:28Z
+> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-31T01:06:40Z
 
 ---
 
@@ -35,6 +35,7 @@ Each monitor is a separate 3D panel in passthrough. The layout follows Hyprland.
 - Toolbar: `+ ADD`, `- DEL`, `FIX/UNFIX`, `HIDE`, `COLOR`, and render scale `1X`–`4X`.
 - Color settings: brightness, contrast, gamma, reset, saved to client config.
 - Controller interaction: trigger selects/drags a panel, thumbstick rotates, two-hand trigger gesture scales and moves a panel, panel poses and sizes persist.
+- Client-side mouse cursor from the active Xcursor theme: the server sends the cursor bitmap, size, and hotspot; the client draws it on the panel at the sampled pointer position.
 - Toolbar `USB`/`WIFI` button selects the client transport. The `LINK ... PREF ...` line shows the active transport, USB generation (`2.0` or `3.0`), and server endpoint. The client does not fall back to the other transport. It reconnects automatically when the selected transport becomes available.
 - Ray pointers show hit markers, highlight toolbar buttons, and hide after 3 seconds of inactivity.
 
