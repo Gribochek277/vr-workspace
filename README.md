@@ -1,7 +1,7 @@
 > Sanitized mirror of Forgejo `serhii/vr-workspace`. Source code is not published here.
 >
 > Commit texts: `commits/`. Need the code? Email: sergeyalpatov1@gmail.com
-> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-31T02:13:27Z
+> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-31T18:37:23Z
 
 ---
 
@@ -29,6 +29,9 @@ Each monitor is a separate 3D panel in passthrough. The layout follows Hyprland.
 - NACK retransmission, keyframe requests, sequence gap recovery, and ACK-based flow control.
 - Client UDP discovery and automatic reconnect retries when the server restarts or the network changes.
 - Camera QR pairing: when the client has no token or the token is rejected, it opens the Quest passthrough camera, scans the server pairing QR with quirc, and saves host, port, and token automatically. Manual ADB provisioning remains available.
+- AprilTag tracking: after the control connection starts, the client camera detects tag36h11 markers, estimates pose and scale in meters, filters unstable detections across frames, and logs tag id, distance, pose, confidence, and lost state. The screen tag uses a 32 mm physical size; other printed markers use 50 mm. The latest scale is exposed to keyboard and layout tracking.
+- Keyboard tracking template: the client loads the ThinkPad T14s Gen 4 key grid and TrackPoint template from APK assets and logs a clear diagnostic when the template is missing or invalid. See `docs/keyboard-calibration.md` for the photo calibration procedure and tolerances.
+- Screen tag overlay: a layer-shell overlay draws an AprilTag 36h11 marker and dark area cover in the top-right corner of eDP-1. The helper blanks that cover rectangle before frame classification, so neither PyroWave frames nor lossless tile updates ever contain the tag. The overlay is off by default; enable it from the TUI Server page or the tray Server menu only when screen-tag calibration is needed.
 - Idle capture mode: helper slows to 15 fps after 800 ms without changes.
 - Virtual monitors follow the client connection: server restores them on connect, moves workspaces to the physical display, and removes them on disconnect.
 - Layout keeper restores virtual output geometry after Hyprland config reloads.
@@ -93,14 +96,14 @@ Run the TUI:
 vr-workspace tui
 ```
 
-The tray icon opens a menu with server start/stop/restart, streaming presets, idle capture settings, layout actions, server ports, pairing QR actions, and the TUI launcher.
+The tray icon opens a menu with server start/stop/restart, streaming presets, idle capture settings, layout actions, server ports, pairing QR actions, and the TUI launcher. The Pairing submenu toggles between `Show pairing QR` and `Close pairing QR`; the QR window is managed by the controller and closes on demand. The TUI Pairing tab and `vr-workspace qr --close` provide the same close action.
 
 The TUI has five sections:
 
 1. `Status` — service state, ports, preset, token, paths, and recent journal log.
 2. `Streaming` — preset, idle capture FPS, and idle timeout.
 3. `Layout` — fixed layout toggle, virtual monitors, and virtual monitor fields (name, size, refresh, position, scale, physical size).
-4. `Pairing` — QR image, token rotation, and token display.
+4. `Pairing` — show or close the pairing QR window, rotate the token, and show the token.
 5. `Server` — control port, discovery port, and helper path override.
 
 The TUI and tray edit `~/.config/vr-workspace/settings.json` and `~/.config/vr-workspace/profile.json`. Press `S` in the TUI to restart the server and apply changes.
