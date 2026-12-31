@@ -1,0 +1,14 @@
+repository: serhii/vr-workspace
+commit: fe00a615546ecb6551bb5abd59061af6ef838900
+date: 2026-12-31T23:02:35+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: main
+
+message:
+stabilize keyboard and overlay screen anchors with lens pose and event gating
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
