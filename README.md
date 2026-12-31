@@ -1,7 +1,7 @@
 > Sanitized mirror of Forgejo `serhii/vr-workspace`. Source code is not published here.
 >
 > Commit texts: `commits/`. Need the code? Email: sergeyalpatov1@gmail.com
-> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-31T01:50:30Z
+> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-31T02:02:23Z
 
 ---
 
@@ -34,11 +34,11 @@ Each monitor is a separate 3D panel in passthrough. The layout follows Hyprland.
 - USB network mode (`cdc_ncm`): Quest `usb0` and PC USB Ethernet interface, no Wi-Fi video traffic.
 - Toolbar: `+ ADD`, `- DEL`, `FIX/UNFIX`, `HIDE`, `COLOR`, and render scale `1X`–`4X`.
 - Color settings: brightness, contrast, gamma, reset, saved to client config.
-- Controller interaction: trigger selects/drags a panel, thumbstick rotates, two-hand trigger gesture scales and moves a panel, panel poses and sizes persist.
+- Controller interaction works on all panels: trigger drag moves a panel freely in 3D space, thumbstick rotates it, and the two-hand trigger gesture scales and moves it. Each monitor stays in its own plane; per-panel poses and sizes persist. Direct manipulation automatically leaves fixed layout mode.
+- After a panel moves, the client detects the change, projects panel positions onto the physical anchor frame, rebuilds an adjacent Hyprland monitor layout, and sends layout moves to the server. The physical monitor stays at Hyprland `0,0`.
+- Cursor transitions between arbitrary panel planes are projected and interpolated: the cursor glides from the exit point on one panel to the entry point on the next instead of jumping.
 - AR/VR mode toggle in the toolbar: passthrough AR by default, opaque VR mode without restart, persisted in `config.json`.
 - Client-side mouse cursor from the active Xcursor theme: the server sends the cursor bitmap, size, and hotspot; the client draws it on the panel at the sampled pointer position.
-- Controller interaction works on all panels: trigger drag moves a panel in 3D space, thumbstick rotates it, and the two-hand trigger gesture scales and moves it. Direct manipulation automatically leaves fixed layout mode.
-- VR virtual panel positions drive Hyprland monitor coordinates: dragged virtual panels snap to neighbor edges and send the new position to the server. The physical monitor stays anchored at Hyprland `0,0` and acts as the reference frame in VR; moving, rotating, or scaling it changes the frame used to map virtual panels. Initial virtual panel placement comes from the saved Hyprland layout relative to the physical monitor.
 - Compact toolbar with category tabs: `SCREENS` (add/delete/fix), `VIEW` (render scale, AR/VR mode), `COLOR` (brightness, contrast, gamma, reset), and `LINK` (USB/Wi-Fi selection and connection details).
 - `LINK` page buttons select the client transport. The `LINK ... PREF ...` line shows the active transport, USB generation (`2.0` or `3.0`), and server endpoint. The client does not fall back to the other transport. It reconnects automatically when the selected transport becomes available.
 - Ray pointers show hit markers, highlight toolbar buttons, and hide after 3 seconds of inactivity.
