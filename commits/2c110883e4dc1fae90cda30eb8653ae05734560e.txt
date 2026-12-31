@@ -1,0 +1,14 @@
+repository: serhii/vr-workspace
+commit: 2c110883e4dc1fae90cda30eb8653ae05734560e
+date: 2026-12-31T04:34:17+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: main
+
+message:
+ticket 02: add ThinkPad T14s Gen 4 keyboard template, loader and calibration procedure
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
