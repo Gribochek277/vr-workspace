@@ -1,0 +1,14 @@
+repository: serhii/vr-workspace
+commit: fba38fe9a233b2f3d33f4ca129d39ea62222a13a
+date: 2026-12-31T02:10:37+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: main
+
+message:
+Use monochrome symbolic display icon for server
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
