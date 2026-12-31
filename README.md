@@ -1,7 +1,7 @@
 > Sanitized mirror of Forgejo `serhii/vr-workspace`. Source code is not published here.
 >
 > Commit texts: `commits/`. Need the code? Email: sergeyalpatov1@gmail.com
-> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-31T19:19:25Z
+> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-31T19:37:27Z
 
 ---
 
@@ -42,6 +42,7 @@ Each monitor is a separate 3D panel in passthrough. The layout follows Hyprland.
 - After a panel moves, the client detects the change, projects panel positions onto the physical anchor frame, rebuilds an adjacent Hyprland monitor layout, and sends layout moves to the server. The physical monitor stays at Hyprland `0,0`.
 - Cursor transitions between arbitrary panel planes are projected and interpolated: the cursor glides from the exit point on one panel to the entry point on the next instead of jumping.
 - AR/VR mode toggle in the toolbar: passthrough AR by default, opaque VR mode without restart, persisted in `config.json`.
+- Display refresh rate setting in the VIEW tab cycles through supported rates from 70 Hz to the headset maximum (72, 80, 90, 120 Hz on Quest 3). The default is the maximum rate and the choice persists in `config.json` as `refresh_rate`. The Android manifest declares `com.oculus.supportedDevices` so Quest 3 exposes all rates.
 - Client-side mouse cursor from the active Xcursor theme: the server sends the cursor bitmap, size, and hotspot; the client draws it on the panel at the sampled pointer position.
 - Compact toolbar with category tabs: `SCREENS` (add/delete/fix), `VIEW` (render scale, AR/VR mode), `COLOR` (brightness, contrast, gamma, reset), and `LINK` (USB/Wi-Fi selection and connection details). The toolbar stays hidden on connect; press `Menu` on the controller to show it.
 - `LINK` page buttons select the client transport. The `LINK ... PREF ...` line shows the active transport, USB generation (`2.0` or `3.0`), and server endpoint. The client does not fall back to the other transport. It reconnects automatically when the selected transport becomes available.
