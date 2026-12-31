@@ -1,7 +1,7 @@
 > Sanitized mirror of Forgejo `serhii/vr-workspace`. Source code is not published here.
 >
 > Commit texts: `commits/`. Need the code? Email: sergeyalpatov1@gmail.com
-> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-31T18:37:24Z
+> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-31T19:19:25Z
 
 ---
 
@@ -43,7 +43,7 @@ Each monitor is a separate 3D panel in passthrough. The layout follows Hyprland.
 - Cursor transitions between arbitrary panel planes are projected and interpolated: the cursor glides from the exit point on one panel to the entry point on the next instead of jumping.
 - AR/VR mode toggle in the toolbar: passthrough AR by default, opaque VR mode without restart, persisted in `config.json`.
 - Client-side mouse cursor from the active Xcursor theme: the server sends the cursor bitmap, size, and hotspot; the client draws it on the panel at the sampled pointer position.
-- Compact toolbar with category tabs: `SCREENS` (add/delete/fix), `VIEW` (render scale, AR/VR mode), `COLOR` (brightness, contrast, gamma, reset), and `LINK` (USB/Wi-Fi selection and connection details).
+- Compact toolbar with category tabs: `SCREENS` (add/delete/fix), `VIEW` (render scale, AR/VR mode), `COLOR` (brightness, contrast, gamma, reset), and `LINK` (USB/Wi-Fi selection and connection details). The toolbar stays hidden on connect; press `Menu` on the controller to show it.
 - `LINK` page buttons select the client transport. The `LINK ... PREF ...` line shows the active transport, USB generation (`2.0` or `3.0`), and server endpoint. The client does not fall back to the other transport. It reconnects automatically when the selected transport becomes available.
 - Ray pointers show hit markers, highlight toolbar buttons, and hide after 3 seconds of inactivity.
 
