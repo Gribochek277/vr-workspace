@@ -1,0 +1,14 @@
+repository: serhii/vr-workspace
+commit: 6c76909edda4ed5e56f5625d8ca964aacc1d967c
+date: 2026-12-31T02:33:29+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: main
+
+message:
+Report USB 2.0/3.0 link generation in client indicator
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
