@@ -1,7 +1,7 @@
 > Sanitized mirror of Forgejo `serhii/vr-workspace`. Source code is not published here.
 >
 > Commit texts: `commits/`. Need the code? Email: sergeyalpatov1@gmail.com
-> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-31T02:02:23Z
+> Source: Forgejo `serhii/vr-workspace` | Synced: 2026-12-31T02:13:27Z
 
 ---
 
@@ -28,6 +28,7 @@ Each monitor is a separate 3D panel in passthrough. The layout follows Hyprland.
 - PyroWave 4:4:4 for full frames, lossless 64x64 tiles for small changes, HEVC/H.264 fallback.
 - NACK retransmission, keyframe requests, sequence gap recovery, and ACK-based flow control.
 - Client UDP discovery and automatic reconnect retries when the server restarts or the network changes.
+- Camera QR pairing: when the client has no token or the token is rejected, it opens the Quest passthrough camera, scans the server pairing QR with quirc, and saves host, port, and token automatically. Manual ADB provisioning remains available.
 - Idle capture mode: helper slows to 15 fps after 800 ms without changes.
 - Virtual monitors follow the client connection: server restores them on connect, moves workspaces to the physical display, and removes them on disconnect.
 - Layout keeper restores virtual output geometry after Hyprland config reloads.
